@@ -4,8 +4,8 @@ namespace RY\Invoice\Ecpay;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractBasic;
-use RY\General\V20261116\Utils;
+use RY\General\V20261201\AbstractBasic;
+use RY\General\V20261201\Utils;
 use RY\Invoice\Ecpay\Admin\Admin;
 use RY\Invoice\Ecpay\WooCommerce\Fields;
 use RY\Invoice\Ecpay\WooCommerce\Invoice;
