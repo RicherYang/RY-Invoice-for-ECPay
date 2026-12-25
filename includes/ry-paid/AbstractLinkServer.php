@@ -10,12 +10,12 @@ abstract class AbstractLinkServer extends GeneralAbstractLinkServer
 {
     public function check_version()
     {
-        @set_time_limit(30);
+        @set_time_limit(30); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
         $response = wp_remote_get($this->api_url . 'products/' . $this->plugin_slug, [
             'timeout' => 20,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
         ]);
 
         return $this->decode_response($response);
@@ -23,12 +23,12 @@ abstract class AbstractLinkServer extends GeneralAbstractLinkServer
 
     public function get_info()
     {
-        @set_time_limit(30);
+        @set_time_limit(30); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
         $response = wp_remote_get($this->api_url . 'products/info/' . $this->plugin_slug, [
             'timeout' => 20,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
         ]);
 
         return $this->decode_response($response);
@@ -36,12 +36,12 @@ abstract class AbstractLinkServer extends GeneralAbstractLinkServer
 
     public function expire_data()
     {
-        @set_time_limit(30);
+        @set_time_limit(30); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
         $response = wp_remote_post($this->api_url . 'license/expire/' . $this->plugin_slug, [
             'timeout' => 20,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
             'headers' => [
                 'Content-Type' => 'application/json;charset=' . get_bloginfo('charset'),
             ],
@@ -56,12 +56,12 @@ abstract class AbstractLinkServer extends GeneralAbstractLinkServer
 
     public function activate_key(string $key)
     {
-        @set_time_limit(30);
+        @set_time_limit(30); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
         $response = wp_remote_post($this->api_url . 'license/activate/' . $this->plugin_slug, [
             'timeout' => 20,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
             'headers' => [
                 'Content-Type' => 'application/json;charset=' . get_bloginfo('charset'),
             ],

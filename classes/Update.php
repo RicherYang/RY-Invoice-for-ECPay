@@ -26,9 +26,9 @@ final class Update
             if (is_dir($old_dir)) {
                 $new_dir = Logs::get_log_directory();
                 foreach (new \FilesystemIterator($old_dir, \FilesystemIterator::SKIP_DOTS) as $file) {
-                    @rename($file->getPathname(), $new_dir . $file->getFilename());
+                    @rename($file->getPathname(), $new_dir . $file->getFilename()); // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
                 }
-                @rmdir($old_dir);
+                @rmdir($old_dir); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
             }
 
             Main::update_option('version', '2026.7.27', true);
@@ -63,7 +63,7 @@ final class Update
                                     $handle = implode('-', array_slice($parts, 0, -3));
                                     if (wp_hash($handle) === $hash_suffix) {
                                         $file_name = sanitize_file_name(implode('-', [$handle, $date_suffix, wp_hash($handle . $date_suffix)]) . '.log');
-                                        rename($file->getPathname(), $file_dir . '/' . $file_name);
+                                        @rename($file->getPathname(), $file_dir . '/' . $file_name);  // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
                                     }
                                 }
                             }
@@ -101,12 +101,13 @@ final class Update
         if (version_compare($now_version, '2026.10.4', '<')) {
             add_action('init', function () {
                 global $wpdb;
-                $result = $wpdb->get_results("SELECT * FROM `{$wpdb->prefix}actionscheduler_actions` WHERE (`hook` = 'RY_IFECPAY_auto_get_invoice' OR `hook` = 'RY_IFECPAY_auto_invalid_invoice') AND `status` = 'pending'");
+                $result = $wpdb->get_results("SELECT * FROM `{$wpdb->prefix}actionscheduler_actions` WHERE (`hook` = 'RY_IFECPAY_auto_get_invoice' OR `hook` = 'RY_IFECPAY_auto_invalid_invoice') AND `status` = 'pending'"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery , WordPress.DB.DirectDatabaseQuery.NoCaching
                 foreach ($result as $row) {
                     $args = json_decode($row->args, true);
                     if (is_array($args) && count($args) === 1) {
                         $args[] = 'woocommerce';
                         $args = json_encode($args);
+                        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery , WordPress.DB.DirectDatabaseQuery.NoCaching
                         $wpdb->update(
                             $wpdb->prefix . 'actionscheduler_actions',
                             ['args' => $args],

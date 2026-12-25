@@ -85,13 +85,13 @@ abstract class AbstractLicense
         $license_data = $this->get_license_data();
         if (!is_array($license_data)) {
             if ($license_data !== '') {
-                $this->valid_error(static::$main_class::PLUGIN_NAME . ': Data unknown. ' . var_export($license_data, true));
+                $this->valid_error(static::$main_class::PLUGIN_NAME . ': Data unknown. ' . var_export($license_data, true)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
             }
             return;
         }
 
         if (!isset($license_data['secret'], $license_data['expire'], $license_data['url'])) {
-            $this->valid_error(static::$main_class::PLUGIN_NAME . ': Data error. ' . var_export($license_data, true));
+            $this->valid_error(static::$main_class::PLUGIN_NAME . ': Data error. ' . var_export($license_data, true)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
             return;
         }
 

@@ -226,7 +226,7 @@ final class LinkProvider extends AbstractLinkProvider
 
     protected function link_server(string $url, array $args, string $MerchantID, string $HashKey, string $HashIV, int $timeout = 30)
     {
-        @set_time_limit(40);
+        @set_time_limit(40); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
         $json_string = wp_json_encode($args);
         $json_string = str_replace(
@@ -247,7 +247,7 @@ final class LinkProvider extends AbstractLinkProvider
         $response = wp_remote_post($url, [
             'timeout' => $timeout,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
             'headers' => [
                 'Content-Type' => 'application/json',
             ],

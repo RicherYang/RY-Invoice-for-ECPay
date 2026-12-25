@@ -17,7 +17,11 @@ use RY\Invoice\V20261004\AbstractLinkProvider;
                 <label for="buyer_name"><input name="buyer_name" type="checkbox" id="buyer_name" value="yes" <?php checked($general_info['buyer']['name']); ?>>
                     <?php esc_html_e('Use real name', 'ry-invoice-for-ecpay'); ?></label>
                 <p class="description">
-                    <?php echo esc_html(sprintf(__('If disabled, fallback to "%s" as the name.', 'ry-invoice-for-ecpay'), __('Customer', 'ry-invoice-for-ecpay'))); ?>
+                    <?php echo esc_html(sprintf(
+                        /* translators: %s: fallback name */
+                        __('If disabled, fallback to "%s" as the name.', 'ry-invoice-for-ecpay'),
+                        __('Customer', 'ry-invoice-for-ecpay')
+                    )); ?>
                     <?php esc_html_e('Only for personal invoice.', 'ry-invoice-for-ecpay'); ?>
                 </p>
             </fieldset>
@@ -31,7 +35,11 @@ use RY\Invoice\V20261004\AbstractLinkProvider;
                 <label for="buyer_address"><input name="buyer_address" type="checkbox" id="buyer_address" value="yes" <?php checked($general_info['buyer']['address']); ?>>
                     <?php esc_html_e('Use real address', 'ry-invoice-for-ecpay'); ?></label>
                 <p class="description">
-                    <?php echo esc_html(sprintf(__('If disabled, fallback to "%s" as the address.', 'ry-invoice-for-ecpay'), __('Taiwan', 'ry-invoice-for-ecpay'))); ?>
+                    <?php echo esc_html(sprintf(
+                        /* translators: %s: fallback address */
+                        __('If disabled, fallback to "%s" as the address.', 'ry-invoice-for-ecpay'),
+                        __('Taiwan', 'ry-invoice-for-ecpay')
+                    )); ?>
                 </p>
             </fieldset>
         </td>
