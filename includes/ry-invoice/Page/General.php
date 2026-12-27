@@ -60,10 +60,10 @@ final class General extends AbstractAdminPage
         $general_info = [
             'count_precision' => intval($_POST['count_precision'] ?? ''),
             'amount_precision' => intval($_POST['amount_precision'] ?? ''),
-            'donate' => sanitize_text_field($_POST['donate'] ?? ''),
+            'donate' => sanitize_text_field(wp_unslash($_POST['donate'] ?? '')),
             'buyer' => [
-                'name' => Utils::bool_to_string($_POST['buyer_name'] ?? 'no'),
-                'address' => Utils::bool_to_string($_POST['buyer_address'] ?? 'no'),
+                'name' => Utils::bool_to_string($_POST['buyer_name'] ?? 'no'), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                'address' => Utils::bool_to_string($_POST['buyer_address'] ?? 'no'), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             ],
         ];
 

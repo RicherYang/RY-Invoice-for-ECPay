@@ -17,7 +17,7 @@ abstract class AbstractAdminOrder
 
         add_action('admin_notices', [$this, 'bulk_action_notices']);
         if (class_exists('Automattic\WooCommerce\Utilities\OrderUtil') && OrderUtil::custom_orders_table_usage_is_enabled()) {
-            if ('edit' !== ($_GET['action'] ?? '')) {
+            if ('edit' !== wp_unslash($_GET['action'] ?? '')) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
                 add_filter('manage_woocommerce_page_wc-orders_columns', [$this, 'add_invoice_column'], 11);
                 add_action('manage_woocommerce_page_wc-orders_custom_column', [$this, 'show_invoice_column'], 11, 2);
 
@@ -71,7 +71,7 @@ abstract class AbstractAdminOrder
 
     public function bulk_action_notices()
     {
-        $bulk_action = wp_unslash($_GET['bulk_action'] ?? '');
+        $bulk_action = wp_unslash($_GET['bulk_action'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Recommended , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
         if ($bulk_action === 'ry_get_invoice') {
             $number = intval($_GET['ry_geted'] ?? '');
@@ -329,3 +329,4 @@ abstract class AbstractAdminOrder
 <?php
     }
 }
+?>

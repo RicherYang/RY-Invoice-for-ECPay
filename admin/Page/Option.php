@@ -55,9 +55,9 @@ final class Option extends AbstractAdminPage
     {
         check_ajax_referer('save-option', '_ajax_nonce');
 
-        Main::update_option('log', Utils::bool_to_string($_POST['log'] ?? ''));
+        Main::update_option('log', Utils::bool_to_string($_POST['log'] ?? '')); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $api_info = [
-            'testmode' => Utils::bool_to_string($_POST['testmode'] ?? ''),
+            'testmode' => Utils::bool_to_string($_POST['testmode'] ?? ''), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             'MerchantID' => sanitize_locale_name($_POST['MerchantID'] ?? ''),
             'HashKey' => sanitize_locale_name($_POST['HashKey'] ?? ''),
             'HashIV' => sanitize_locale_name($_POST['HashIV'] ?? ''),

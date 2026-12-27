@@ -114,7 +114,7 @@ final class Admin extends AbstractAdmin
     public function show_page(): void
     {
         $navs = apply_filters('ry_invoice-navs', []);
-        $show_type = wp_unslash($_GET['type'] ?? '');
+        $show_type = wp_unslash($_GET['type'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Recommended , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         if ($show_type !== sanitize_key($show_type)) {
             $show_type = '';
         }
