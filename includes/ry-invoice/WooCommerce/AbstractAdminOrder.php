@@ -1,11 +1,11 @@
 <?php
 
-namespace RY\Invoice\V20261004\WooCommerce;
+namespace RY\Invoice\V20261226\WooCommerce;
 
 defined('ABSPATH') or exit;
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
-use RY\Invoice\V20261004\Utils;
+use RY\Invoice\V20261226\Utils;
 
 abstract class AbstractAdminOrder
 {
@@ -38,12 +38,12 @@ abstract class AbstractAdminOrder
     public function save_order_update($order_ID)
     {
         if ($order = wc_get_order($order_ID)) {
-            if (isset($_POST['_invoice_type'])) {
+            if (isset($_POST['_invoice_type'])) {// phpcs:ignore WordPress.Security.NonceVerification.Missing
                 remove_action('woocommerce_update_order', [$this, 'save_order_update']);
-                $order->update_meta_data('_invoice_type', sanitize_locale_name($_POST['_invoice_type'] ?? ''));
-                $order->update_meta_data('_invoice_carruer_type', sanitize_locale_name($_POST['_invoice_carruer_type'] ?? ''));
+                $order->update_meta_data('_invoice_type', sanitize_locale_name($_POST['_invoice_type'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                $order->update_meta_data('_invoice_carruer_type', sanitize_locale_name($_POST['_invoice_carruer_type'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing
                 foreach (['_invoice_carruer_no', '_invoice_no', '_invoice_donate_no'] as $key) {
-                    $value = sanitize_text_field(wp_unslash($_POST[$key] ?? ''));
+                    $value = sanitize_text_field(wp_unslash($_POST[$key] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing
                     if (!empty($value)) {
                         $order->update_meta_data($key, $value);
                     } else {
@@ -51,15 +51,15 @@ abstract class AbstractAdminOrder
                     }
                 }
 
-                $invoice_number = strtoupper(sanitize_locale_name($_POST['_invoice_number'] ?? ''));
+                $invoice_number = strtoupper(sanitize_locale_name($_POST['_invoice_number'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing
                 if (!empty($invoice_number)) {
                     $order->update_meta_data('_invoice_number', $invoice_number);
-                    $order->update_meta_data('_invoice_random_number', sanitize_key($_POST['_invoice_random_number'] ?? ''));
+                    $order->update_meta_data('_invoice_random_number', sanitize_key($_POST['_invoice_random_number'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
-                    $date = sanitize_key($_POST['_invoice_date'] ?? '');
-                    $hour = intval($_POST['_invoice_date_hour'] ?? '');
-                    $minute = intval($_POST['_invoice_date_minute'] ?? '');
-                    $second = intval($_POST['_invoice_date_second'] ?? '');
+                    $date = sanitize_key($_POST['_invoice_date'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    $hour = intval($_POST['_invoice_date_hour'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    $minute = intval($_POST['_invoice_date_minute'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    $second = intval($_POST['_invoice_date_second'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
                     $date = gmdate('Y-m-d H:i:s', strtotime($date . ' ' . $hour . ':' . $minute . ':' . $second));
                     $order->update_meta_data('_invoice_date', $date);
                 }
@@ -74,8 +74,7 @@ abstract class AbstractAdminOrder
         $bulk_action = wp_unslash($_GET['bulk_action'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Recommended , WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
         if ($bulk_action === 'ry_get_invoice') {
-            $number = intval($_GET['ry_geted'] ?? '');
-
+            $number = intval($_GET['ry_geted'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             /* translators: %s: count */
             $message = sprintf(_n('%s order issue invoice.', '%s orders issue invoice.', $number, 'ry-invoice-for-ecpay'), number_format_i18n($number));
             echo '<div class="updated"><p>' . esc_html($message) . '</p></div>';

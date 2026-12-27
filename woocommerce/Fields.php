@@ -5,7 +5,7 @@ namespace RY\Invoice\Ecpay\WooCommerce;
 defined('ABSPATH') or exit;
 
 use RY\Invoice\Ecpay\Main;
-use RY\Invoice\V20261004\WooCommerce\AbstractFields;
+use RY\Invoice\V20261226\WooCommerce\AbstractFields;
 
 final class Fields extends AbstractFields
 {
@@ -34,6 +34,9 @@ final class Fields extends AbstractFields
     {
         $asset_info = include RY_IFECPAY_PLUGIN_DIR . 'assets/wc-checkout.asset.php';
         wp_enqueue_script('ry-invoice-wc-checkout', RY_IFECPAY_PLUGIN_URL . 'assets/wc-checkout.js', $asset_info['dependencies'], $asset_info['version'], true);
+        wp_localize_script('ry-invoice-wc-checkout', 'ryInvoiceEcpay', [
+            'foreignOrder' => wc_string_to_bool(Main::get_option('skip_foreign_order', 'no')),
+        ]);
 
         $args = [
             'checkout' => $checkout,
@@ -58,6 +61,11 @@ final class Fields extends AbstractFields
 
     protected function is_move_billing_company(): bool
     {
-        return Main::get_option('move_billing_company', 'no') === 'yes';
+        return wc_string_to_bool(Main::get_option('move_billing_company', 'no'));
+    }
+
+    protected function is_skip_foreign_order(): bool
+    {
+        return wc_string_to_bool(Main::get_option('skip_foreign_order', 'no'));
     }
 }

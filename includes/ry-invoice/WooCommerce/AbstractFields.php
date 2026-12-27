@@ -1,10 +1,10 @@
 <?php
 
-namespace RY\Invoice\V20261004\WooCommerce;
+namespace RY\Invoice\V20261226\WooCommerce;
 
 defined('ABSPATH') or exit;
 
-use RY\Invoice\V20261004\Utils;
+use RY\Invoice\V20261226\Utils;
 
 abstract class AbstractFields
 {
@@ -19,6 +19,8 @@ abstract class AbstractFields
     }
 
     abstract protected function is_move_billing_company(): bool;
+
+    abstract protected function is_skip_foreign_order(): bool;
 
     public function add_invoice_info($fields)
     {
@@ -77,39 +79,49 @@ abstract class AbstractFields
         }
 
         if (did_action('woocommerce_checkout_process')) {
-            $invoice_type = sanitize_locale_name($_POST['invoice_type'] ?? '');
-            $invoice_carruer_type = sanitize_locale_name($_POST['invoice_carruer_type'] ?? '');
+            $billing_country = sanitize_locale_name($_POST['billing_country'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            if ($this->is_skip_foreign_order() && $billing_country !== 'TW') {
+                $fields['invoice']['invoice_type']['required'] = false;
+                $fields['invoice']['invoice_carruer_type']['required'] = false;
+                $fields['invoice']['invoice_carruer_no']['required'] = false;
+                $fields['invoice']['invoice_no']['required'] = false;
+                $fields['invoice']['invoice_company_name']['required'] = false;
+                $fields['invoice']['invoice_donate_no']['required'] = false;
+            } else {
+                $invoice_type = sanitize_locale_name($_POST['invoice_type'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                $invoice_carruer_type = sanitize_locale_name($_POST['invoice_carruer_type'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
-            switch ($invoice_type) {
-                case 'personal':
-                    switch ($invoice_carruer_type) {
-                        case $host_type:
-                            $fields['invoice']['invoice_carruer_no']['required'] = false;
-                            $fields['invoice']['invoice_no']['required'] = false;
-                            $fields['invoice']['invoice_company_name']['required'] = false;
-                            $fields['invoice']['invoice_donate_no']['required'] = false;
-                            break;
-                        case 'MOICA':
-                            $fields['invoice']['invoice_no']['required'] = false;
-                            $fields['invoice']['invoice_company_name']['required'] = false;
-                            $fields['invoice']['invoice_donate_no']['required'] = false;
-                            break;
-                        case 'phone_barcode':
-                            $fields['invoice']['invoice_no']['required'] = false;
-                            $fields['invoice']['invoice_company_name']['required'] = false;
-                            $fields['invoice']['invoice_donate_no']['required'] = false;
-                            break;
-                    }
-                    break;
-                case 'company':
-                    $fields['invoice']['invoice_carruer_no']['required'] = false;
-                    $fields['invoice']['invoice_donate_no']['required'] = false;
-                    break;
-                case 'donate':
-                    $fields['invoice']['invoice_carruer_no']['required'] = false;
-                    $fields['invoice']['invoice_no']['required'] = false;
-                    $fields['invoice']['invoice_company_name']['required'] = false;
-                    break;
+                switch ($invoice_type) {
+                    case 'personal':
+                        switch ($invoice_carruer_type) {
+                            case $host_type:
+                                $fields['invoice']['invoice_carruer_no']['required'] = false;
+                                $fields['invoice']['invoice_no']['required'] = false;
+                                $fields['invoice']['invoice_company_name']['required'] = false;
+                                $fields['invoice']['invoice_donate_no']['required'] = false;
+                                break;
+                            case 'MOICA':
+                                $fields['invoice']['invoice_no']['required'] = false;
+                                $fields['invoice']['invoice_company_name']['required'] = false;
+                                $fields['invoice']['invoice_donate_no']['required'] = false;
+                                break;
+                            case 'phone_barcode':
+                                $fields['invoice']['invoice_no']['required'] = false;
+                                $fields['invoice']['invoice_company_name']['required'] = false;
+                                $fields['invoice']['invoice_donate_no']['required'] = false;
+                                break;
+                        }
+                        break;
+                    case 'company':
+                        $fields['invoice']['invoice_carruer_no']['required'] = false;
+                        $fields['invoice']['invoice_donate_no']['required'] = false;
+                        break;
+                    case 'donate':
+                        $fields['invoice']['invoice_carruer_no']['required'] = false;
+                        $fields['invoice']['invoice_no']['required'] = false;
+                        $fields['invoice']['invoice_company_name']['required'] = false;
+                        break;
+                }
             }
         }
         return $fields;
@@ -173,17 +185,19 @@ abstract class AbstractFields
     {
         $host_type = $this->type . '_host';
 
-        $order->update_meta_data('_invoice_type', $data['invoice_type'] ?? 'personal');
-        $order->update_meta_data('_invoice_carruer_type', $data['invoice_carruer_type'] ?? $host_type);
-        foreach (['invoice_carruer_no', 'invoice_no', 'invoice_donate_no'] as $key) {
-            if (isset($data[$key]) && !empty($data[$key])) {
-                $order->update_meta_data('_' . $key, $data[$key]);
-            } else {
-                $order->delete_meta_data('_' . $key);
+        if (!$this->is_skip_foreign_order() || $order->get_billing_country() === 'TW') {
+            $order->update_meta_data('_invoice_type', $data['invoice_type'] ?? 'personal');
+            $order->update_meta_data('_invoice_carruer_type', $data['invoice_carruer_type'] ?? $host_type);
+            foreach (['invoice_carruer_no', 'invoice_no', 'invoice_donate_no'] as $key) {
+                if (isset($data[$key]) && !empty($data[$key])) {
+                    $order->update_meta_data('_' . $key, $data[$key]);
+                } else {
+                    $order->delete_meta_data('_' . $key);
+                }
             }
-        }
-        if ($this->is_move_billing_company()) {
-            $order->set_billing_company($data['invoice_company_name'] ?? '');
+            if ($this->is_move_billing_company()) {
+                $order->set_billing_company($data['invoice_company_name'] ?? '');
+            }
         }
     }
 

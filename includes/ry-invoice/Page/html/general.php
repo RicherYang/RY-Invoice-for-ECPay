@@ -1,7 +1,7 @@
 <?php defined('ABSPATH') or exit; ?>
 
 <?php
-use RY\Invoice\V20261004\AbstractLinkProvider;
+use RY\Invoice\V20261226\AbstractLinkProvider;
 
 ?>
 

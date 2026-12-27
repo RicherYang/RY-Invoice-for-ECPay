@@ -2,5 +2,5 @@
 	'dependencies' => array(
 		'jquery'
 	),
-	'version' => '706622af34dccf2e1830'
+	'version' => '94c916386c96f85c97ea'
 );

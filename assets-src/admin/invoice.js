@@ -6,10 +6,8 @@ $(function () {
     if ($('#RY_IFECPAY_get_mode').length) {
         $('#RY_IFECPAY_get_mode').on('change', function () {
             if ($(this).val() == 'manual') {
-                $('#RY_IFECPAY_skip_foreign_order').closest('tr').hide();
                 $('#RY_IFECPAY_get_delay_time').closest('tr').hide();
             } else {
-                $('#RY_IFECPAY_skip_foreign_order').closest('tr').show();
                 $('#RY_IFECPAY_get_delay_time').closest('tr').show();
             }
         }).trigger('change');

@@ -1,13 +1,13 @@
 {
     "name": "ry/invoice-for-ecpay",
-    "version": "2026.12.1",
+    "version": "2026.12.26",
     "require": {
         "woocommerce/action-scheduler": "^4.0"
     },
     "autoload": {
         "psr-4": {
             "RY\\General\\V20261201\\": "includes/ry-general",
-            "RY\\Invoice\\V20261004\\": "includes/ry-invoice",
+            "RY\\Invoice\\V20261226\\": "includes/ry-invoice",
             "RY\\Paid\\V20261201\\": "includes/ry-paid",
             "RY\\Invoice\\Ecpay\\": "classes",
             "RY\\Invoice\\Ecpay\\Admin\\": "admin",

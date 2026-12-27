@@ -1,7 +1,43 @@
 import $ from 'jquery';
 
 $(function () {
+    const $fields = $('.woocommerce-invoice-fields');
+    const changeValidateMaker = () => {
+        [
+            'invoice_type',
+            'invoice_carruer_type',
+            'invoice_carruer_no',
+            'invoice_no',
+            'invoice_company_name',
+            'invoice_donate_no'
+        ].forEach(selector => {
+            let $selector = $('#' + selector),
+                $field = $selector.closest('#' + selector + '_field');
+            if ($selector.is(':visible')) {
+                $field.addClass(['validate-required']);
+            } else {
+                $field.removeClass(['validate-required', 'woocommerce-validated']);
+            }
+        });
+    };
+
+    $(document.body).on('updated_checkout', function (e, data) {
+        if (data !== undefined && ryInvoiceEcpay !== undefined) {
+            if (ryInvoiceEcpay.foreignOrder && $('#billing_country').length) {
+                if ($('#billing_country').val() === 'TW') {
+                    $fields.show();
+                } else {
+                    $fields.hide();
+                }
+                changeValidateMaker();
+            }
+        }
+
+    });
+
     $(document.body).on('change', '#invoice_type', function () {
+        if ($fields.is(':hidden')) return;
+
         switch ($(this).val()) {
             case 'personal':
                 $('#invoice_carruer_type_field').show();
@@ -16,6 +52,7 @@ $(function () {
                 $('#invoice_no_field').show();
                 $('#invoice_company_name_field').show();
                 $('#invoice_donate_no_field').hide();
+                changeValidateMaker();
                 break;
             case 'donate':
                 $('#invoice_carruer_type_field').hide();
@@ -23,6 +60,7 @@ $(function () {
                 $('#invoice_no_field').hide();
                 $('#invoice_company_name_field').hide();
                 $('#invoice_donate_no_field').show();
+                changeValidateMaker();
                 break;
         }
     });
@@ -38,6 +76,7 @@ $(function () {
                 $('#invoice_carruer_no_field').show();
                 break;
         }
+        changeValidateMaker();
     });
 
     $(document.body).on('change', '#invoice_carruer_no', function () {

@@ -6,7 +6,7 @@ defined('ABSPATH') or exit;
 
 use RY\Invoice\Ecpay\Main;
 use RY\Invoice\Ecpay\WooCommerce\Invoice;
-use RY\Invoice\V20261004\WooCommerce\AbstractAdminOrder;
+use RY\Invoice\V20261226\WooCommerce\AbstractAdminOrder;
 
 final class Order extends AbstractAdminOrder
 {

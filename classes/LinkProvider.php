@@ -6,7 +6,7 @@ defined('ABSPATH') or exit;
 
 use RY\General\V20261201\Logs;
 use RY\General\V20261201\Utils;
-use RY\Invoice\V20261004\AbstractLinkProvider;
+use RY\Invoice\V20261226\AbstractLinkProvider;
 
 final class LinkProvider extends AbstractLinkProvider
 {

@@ -81,6 +81,14 @@ final class Invoice
                     'type' => 'title',
                 ],
                 [
+                    'title' => __('Skip foreign orders', 'ry-invoice-for-ecpay'),
+                    'id' => Main::get_prefix_name('skip_foreign_order'),
+                    'type' => 'checkbox',
+                    'default' => 'no',
+                    'desc' => __('Hide checkout form invoice fields for billing country not Taiwan.', 'ry-invoice-for-ecpay'),
+                    'autoload' => false,
+                ],
+                [
                     'title' => __('Get mode', 'ry-invoice-for-ecpay'),
                     'id' => Main::get_prefix_name('get_mode'),
                     'type' => 'select',
@@ -95,14 +103,6 @@ final class Invoice
                         __('Order paid status: %s', 'ry-invoice-for-ecpay'),
                         $paid_status,
                     ),
-                ],
-                [
-                    'title' => __('Skip foreign orders', 'ry-invoice-for-ecpay'),
-                    'id' => Main::get_prefix_name('skip_foreign_order'),
-                    'type' => 'checkbox',
-                    'default' => 'no',
-                    'desc' => __('Disable auto get invoice for order billing country and shipping country are not in Taiwan.', 'ry-invoice-for-ecpay'),
-                    'autoload' => false,
                 ],
                 [
                     'title' => __('Delay time (hours)', 'ry-invoice-for-ecpay'),

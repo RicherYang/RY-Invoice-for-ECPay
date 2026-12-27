@@ -1,6 +1,6 @@
 <?php
 
-namespace RY\Invoice\V20261004;
+namespace RY\Invoice\V20261226;
 
 defined('ABSPATH') or exit;
 

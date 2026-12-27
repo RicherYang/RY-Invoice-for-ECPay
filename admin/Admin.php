@@ -7,8 +7,8 @@ defined('ABSPATH') or exit;
 use RY\Invoice\Ecpay\Admin\Page\Option as PageOption;
 use RY\Invoice\Ecpay\License;
 use RY\Invoice\Ecpay\Main;
-use RY\Invoice\V20261004\Page\General as PageGeneral;
-use RY\Invoice\V20261004\Page\Status as PageStatus;
+use RY\Invoice\V20261226\Page\General as PageGeneral;
+use RY\Invoice\V20261226\Page\Status as PageStatus;
 use RY\Paid\V20261201\AbstractAdmin;
 
 final class Admin extends AbstractAdmin
@@ -31,7 +31,7 @@ final class Admin extends AbstractAdmin
     {
         $this->license = License::instance();
         add_filter('ry-plugin/license_list', [$this, 'add_license']);
-        add_filter('enable_ry_invoice', [$this, 'add_enable_ry_invoice']);
+        add_filter('ry_invoice-enabled', [$this, 'add_invoice_enabled']);
         add_action('admin_notices', [$this, 'show_invoice_check']);
 
         if ($this->license->is_activated()) {
@@ -60,7 +60,7 @@ final class Admin extends AbstractAdmin
         return $license_list;
     }
 
-    public function add_enable_ry_invoice(array $enable): array
+    public function add_invoice_enabled(array $enable): array
     {
         $enable[] = 'ecpay';
 
@@ -69,8 +69,8 @@ final class Admin extends AbstractAdmin
 
     public function show_invoice_check(): void
     {
-        $enable_list = apply_filters('enable_ry_invoice', []);
-        if (count($enable_list) > 1) {
+        $enabled_list = apply_filters('ry_invoice-enabled', []);
+        if (count($enabled_list) > 1) {
             echo '<div class="notice notice-info is-dismissible">';
             echo '<p>' . esc_html__('Not recommended enable two invoice plugins at the same time!', 'ry-invoice-for-ecpay') . '</p>';
             echo '</div>';

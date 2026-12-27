@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: RY Invoice for ECPay 2026.12.1\n"
+"Project-Id-Version: RY Invoice for ECPay 2026.12.26\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ry-invoice-for-ecpay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -112,12 +112,12 @@ msgid "Settings saved."
 msgstr ""
 
 #: classes/LinkProvider.php:49
-#: includes/ry-invoice/Page/html/general.php:20
+#: includes/ry-invoice/Page/html/general.php:23
 msgid "Customer"
 msgstr ""
 
 #: classes/LinkProvider.php:50
-#: includes/ry-invoice/Page/html/general.php:34
+#: includes/ry-invoice/Page/html/general.php:41
 msgid "Taiwan"
 msgstr ""
 
@@ -337,47 +337,49 @@ msgstr ""
 msgid "Use real name"
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:20
+#. translators: %s: fallback name
+#: includes/ry-invoice/Page/html/general.php:22
 #, php-format
 msgid "If disabled, fallback to \"%s\" as the name."
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:21
+#: includes/ry-invoice/Page/html/general.php:25
 msgid "Only for personal invoice."
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:27
+#: includes/ry-invoice/Page/html/general.php:31
 msgid "Buyer address"
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:30
-#: includes/ry-invoice/Page/html/general.php:32
+#: includes/ry-invoice/Page/html/general.php:34
+#: includes/ry-invoice/Page/html/general.php:36
 msgid "Use real address"
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:34
+#. translators: %s: fallback address
+#: includes/ry-invoice/Page/html/general.php:40
 #, php-format
 msgid "If disabled, fallback to \"%s\" as the address."
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:41
+#: includes/ry-invoice/Page/html/general.php:49
 msgid "General options"
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:45
+#: includes/ry-invoice/Page/html/general.php:53
 msgid "Item count precision"
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:59
+#: includes/ry-invoice/Page/html/general.php:67
 msgid "Item amount precision"
 msgstr ""
 
-#: includes/ry-invoice/Page/html/general.php:73
+#: includes/ry-invoice/Page/html/general.php:81
 msgid "Default donate number"
 msgstr ""
 
 #. translators: %s: link to full list of donate numbers
-#: includes/ry-invoice/Page/html/general.php:80
+#: includes/ry-invoice/Page/html/general.php:88
 #, php-format
 msgid "Separate donate numbers with commas. View <a href=\"%s\" target=\"_blank\">full list</a>."
 msgstr ""
@@ -440,151 +442,151 @@ msgid "phone_barcode"
 msgstr ""
 
 #. translators: %s: count
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:80
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:79
 #, php-format
 msgid "%s order issue invoice."
 msgid_plural "%s orders issue invoice."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:89
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:198
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:234
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:242
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:246
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:250
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:201
-#: woocommerce/Invoice.php:169
-#: woocommerce/Invoice.php:245
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:88
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:197
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:233
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:241
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:245
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:249
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:215
+#: woocommerce/Invoice.php:163
+#: woocommerce/Invoice.php:239
 msgid "Invoice number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:109
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:234
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:108
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:233
 msgid "Wait get invoice"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:110
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:242
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:109
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:241
 msgid "Zero no invoice"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:111
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:246
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:110
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:245
 msgid "Negative no invoice"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:120
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:289
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:119
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:288
 msgid "Issue invoice"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:154
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:258
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:30
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:238
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:153
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:257
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:32
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:252
 msgid "Invoice type"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:165
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:261
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:42
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:164
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:260
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:44
 msgid "Carrier type"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:176
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:264
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:53
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:249
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:175
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:263
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:55
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:263
 msgid "Carrier number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:181
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:269
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:58
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:257
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:180
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:268
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:60
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:271
 msgid "Tax ID number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:186
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:273
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:63
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:264
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:185
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:272
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:65
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:278
 msgid "Donate number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:203
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:251
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:206
-#: woocommerce/Invoice.php:170
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:202
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:250
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:220
+#: woocommerce/Invoice.php:164
 msgid "Invoice random number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:209
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:252
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:211
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:208
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:251
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:225
 msgid "Invoice date"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:225
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:224
 #: woocommerce/templates/checkout/form-invoice.php:18
 #: woocommerce/templates/order/order-invoice-info.php:18
 msgid "Invoice info"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:237
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:236
 msgid "Expected get time"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:281
-#: woocommerce/Invoice.php:220
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:280
+#: woocommerce/Invoice.php:214
 msgid "Invalid invoice"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:285
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:284
 msgid "Cancel get"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:316
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:315
 msgid "h"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:317
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:316
 msgid "m"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:318
+#: includes/ry-invoice/WooCommerce/AbstractAdminOrder.php:317
 msgid "s"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:44
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:46
 msgid " (send paper when win)"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:73
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:75
 msgid "Company name"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:126
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:133
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:138
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:145
 msgid "Invalid carruer number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:142
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:154
 msgid "Invalid donate number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:165
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:177
 msgid "Invalid tax ID number"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:221
-#: woocommerce/Invoice.php:298
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:235
+#: woocommerce/Invoice.php:292
 msgid "Zero total fee without invoice"
 msgstr ""
 
-#: includes/ry-invoice/WooCommerce/AbstractFields.php:228
-#: woocommerce/Invoice.php:304
+#: includes/ry-invoice/WooCommerce/AbstractFields.php:242
+#: woocommerce/Invoice.php:298
 msgid "Negative total fee can't invoice"
 msgstr ""
 
@@ -640,36 +642,36 @@ msgid "Invoice options"
 msgstr ""
 
 #: woocommerce/Admin/Settings/Invoice.php:84
+msgid "Skip foreign orders"
+msgstr ""
+
+#: woocommerce/Admin/Settings/Invoice.php:88
+msgid "Hide checkout form invoice fields for billing country not Taiwan."
+msgstr ""
+
+#: woocommerce/Admin/Settings/Invoice.php:92
 msgid "Get mode"
 msgstr ""
 
-#: woocommerce/Admin/Settings/Invoice.php:89
+#: woocommerce/Admin/Settings/Invoice.php:97
 msgctxt "get mode"
 msgid "manual"
 msgstr ""
 
-#: woocommerce/Admin/Settings/Invoice.php:90
+#: woocommerce/Admin/Settings/Invoice.php:98
 msgctxt "get mode"
 msgid "auto ( when order paid )"
 msgstr ""
 
-#: woocommerce/Admin/Settings/Invoice.php:91
+#: woocommerce/Admin/Settings/Invoice.php:99
 msgctxt "get mode"
 msgid "auto ( when order completed )"
 msgstr ""
 
 #. translators: %s: paid status
-#: woocommerce/Admin/Settings/Invoice.php:95
+#: woocommerce/Admin/Settings/Invoice.php:103
 #, php-format
 msgid "Order paid status: %s"
-msgstr ""
-
-#: woocommerce/Admin/Settings/Invoice.php:100
-msgid "Skip foreign orders"
-msgstr ""
-
-#: woocommerce/Admin/Settings/Invoice.php:104
-msgid "Disable auto get invoice for order billing country and shipping country are not in Taiwan."
 msgstr ""
 
 #: woocommerce/Admin/Settings/Invoice.php:108
@@ -715,34 +717,34 @@ msgid "Trade no prefix only letters and numbers allowed, and maximum length is 3
 msgstr ""
 
 #. translators: %1$s Error message, %2$s Status code
-#: woocommerce/Invoice.php:142
-#: woocommerce/Invoice.php:157
+#: woocommerce/Invoice.php:136
+#: woocommerce/Invoice.php:151
 #, php-format
 msgid "Issue invoice error: %1$s (%2$s)"
 msgstr ""
 
-#: woocommerce/Invoice.php:171
+#: woocommerce/Invoice.php:165
 msgid "Invoice create time"
 msgstr ""
 
 #. translators: %1$s Error message, %2$s Status code
-#: woocommerce/Invoice.php:196
-#: woocommerce/Invoice.php:211
+#: woocommerce/Invoice.php:190
+#: woocommerce/Invoice.php:205
 #, php-format
 msgid "Invalid invoice error: %1$s (%2$s)"
 msgstr ""
 
-#: woocommerce/Invoice.php:368
-#: woocommerce/Invoice.php:381
-#: woocommerce/Invoice.php:394
-#: woocommerce/Invoice.php:404
+#: woocommerce/Invoice.php:362
+#: woocommerce/Invoice.php:375
+#: woocommerce/Invoice.php:388
+#: woocommerce/Invoice.php:398
 msgid "parcel"
 msgstr ""
 
-#: woocommerce/Invoice.php:391
+#: woocommerce/Invoice.php:385
 msgid "shipping fee"
 msgstr ""
 
-#: woocommerce/Invoice.php:401
+#: woocommerce/Invoice.php:395
 msgid "return fee"
 msgstr ""

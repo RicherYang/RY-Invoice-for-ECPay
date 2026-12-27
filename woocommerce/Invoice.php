@@ -70,14 +70,8 @@ final class Invoice
         }
 
         if (Main::get_option('skip_foreign_order', 'no') === 'yes') {
-            if ('TW' !== $order->get_billing_country()) {
-                if ($order->needs_shipping_address()) {
-                    if ('TW' !== $order->get_shipping_country()) {
-                        return;
-                    }
-                } else {
-                    return;
-                }
+            if ($order->get_billing_country() !== 'TW') {
+                return;
             }
         }
 
